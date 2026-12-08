@@ -1,0 +1,16 @@
+name: "first workflow"
+on: push
+jobs:
+  first-job:
+    runs-on: windows-latest
+    steps:
+     - name: checkout
+       uses: actions/checkout@v4
+       with:
+         node-version: 24
+         #without node we will not able to run npm command like build or intsall
+         cache: npm
+     - name: install dependency
+       run: npm ci
+     - name: make react build
+       run: npm run build
