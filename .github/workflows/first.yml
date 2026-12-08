@@ -1,5 +1,7 @@
 name: "first workflow"
-on: push
+on: 
+ push:
+  pull_request: # it runs when you pull requests in any branch
 jobs:
   first-job:
     runs-on: windows-latest
