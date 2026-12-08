@@ -13,17 +13,27 @@ jobs:
       
      - name: checkout
        uses: actions/checkout@v4
+
      - name: setup node js in vm
        uses: actions/setup-node@v4
        with:
           node-version: 24
          #without node we will not able to run npm command like build or intsall
           cache: npm
+          
      - name: install dependency
        run: npm ci
+
      - name: runESLint
        run: npm run lint
     #  - name: run test cases
     #    run: npm run test
      - name: make react build
        run: npm run build
+
+     - name: create artifact
+       uses: action/upload-artifact@v4
+       with:
+         name: react-build
+         path: /dist
+         retention-days: 7
